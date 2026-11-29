@@ -126,6 +126,20 @@
 
 ---
 
+## 赞助支持
+
+<details>
+<summary>展开查看本项目相关支持服务</summary>
+
+<br />
+
+| 服务 | 说明 | 入口 |
+| :--- | :--- | :--- |
+| **木瓜 API** | 稳定的多模型 AI API 聚合与中转服务，为本项目日常开发与测试提供支持 | [api.mugua.link](https://api.mugua.link) |
+| **木瓜小店** | 常用海外软件与 AI 会员订阅支持服务 | [wzyp.cn/shop/mugua](https://wzyp.cn/shop/mugua) |
+
+</details>
+
 ## 开源致谢
 
 - [libxposed / LSPosed](https://github.com/libxposed)：现代 Xposed 模块 API 与服务通信框架
