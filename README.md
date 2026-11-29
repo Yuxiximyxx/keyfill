@@ -21,8 +21,10 @@
 1. **国产输入法原生内联自动填充**：为默认未开启或未接入 Android Inline Autofill 通道的第三方输入法补齐键盘顶栏建议条，使 **1Password**、**Bitwarden / Vaultwarden**、**KeePassDX**、**Proton Pass**、**Google 密码管理工具** 等可直接融入候选栏点选填充，不再退化为悬浮弹窗。
 2. **小米 HyperOS 通行密钥（Passkey）解锁**：针对小米国行 HyperOS（Android 14–17）强行由「小米密码」接管通行密钥的限制，恢复在系统设置中自由切换第三方通行密钥服务并路由至 GMS 原生凭据选择器。
 
+## 赞助支持
+
 <details>
-<summary><strong>赞助支持</strong> · 木瓜 API / 会员订阅支持（点击展开）</summary>
+<summary>展开查看</summary>
 
 <br />
 
