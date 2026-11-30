@@ -61,13 +61,24 @@ public final class AutofillModule extends XposedModule {
         } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
             log("Inline theme hook unavailable: " + failure.getClass().getSimpleName());
         }
-        HyperPasskeyHooks.installSystemServer(this, param.getClassLoader());
+        // MagicOS 合并版（路线 A）：植入自家渲染服务重定向——系统共享
+        // 服务包缺 InlineSuggestionRenderService 的机器上，原解析为
+        // null 时才替换为本模块自带的 InlineRenderService。
+        RenderServiceRedirect.install(this, param.getClassLoader());
+        // 诊断版定点追踪：IMMS 转发层逐跳埋点（trace2: 前缀）。
+        InlineTraceHooks.installAutofillSuggestionsController(this, param.getClassLoader());
+        InlineTraceHooks.installRequestSession(this, param.getClassLoader());
+        InlineTraceHooks.installImms(this, param.getClassLoader());
+        InlineTraceHooks.installRenderServiceInfo(this, param.getClassLoader());
+        // MagicOS 构建跳过小米专用线（HyperPasskey 仅服务 HyperOS）：
+        // HyperPasskeyHooks.installSystemServer(this, param.getClassLoader());
     }
 
     @Override
     public void onPackageReady(PackageReadyParam param) {
         if (param.isFirstPackage()) {
-            HyperPasskeyHooks.installPackage(this, param.getPackageName(), param.getClassLoader());
+            // MagicOS 构建跳过小米专用线（HyperPasskey 仅服务 HyperOS）：
+            // HyperPasskeyHooks.installPackage(this, param.getPackageName(), param.getClassLoader());
         }
         if (target == null || !target.packageName.equals(param.getPackageName())) {
             return;

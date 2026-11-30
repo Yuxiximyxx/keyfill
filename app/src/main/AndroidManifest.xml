@@ -9,6 +9,7 @@
         <package android:name="com.miui.securitycenter" />
         <package android:name="com.xiaomi.scanner" />
         <package android:name="com.azure.authenticator" />
+        <package android:name="takagi.ru.monica" />
         <intent>
             <action android:name="android.service.autofill.AutofillService" />
         </intent>
@@ -35,6 +36,15 @@
                 <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".InlineRenderService"
+            android:exported="true"
+            android:permission="android.permission.BIND_INLINE_SUGGESTION_RENDER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.autofill.InlineSuggestionRenderService" />
+            </intent-filter>
+        </service>
 
         <activity-alias
             android:name=".LauncherAlias"
